@@ -4,6 +4,7 @@ import nextBuild from 'next/dist/build';
 import express from 'express';
 import payload from 'payload';
 import { config as dotenv } from 'dotenv';
+import { imageGuard } from './imageGuard';
 
 dotenv({
   path: path.resolve(__dirname, '../.env'),
@@ -24,6 +25,7 @@ const start = async () => {
 
     const nextHandler = nextApp.getRequestHandler();
 
+    server.get('/_next/image', imageGuard);
     server.get('*', (req, res) => nextHandler(req, res));
 
     nextApp.prepare().then(() => {
